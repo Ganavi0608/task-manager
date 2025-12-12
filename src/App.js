@@ -1,23 +1,24 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import AddTask from "./AddTask";
+import TaskList from "./TaskList";
+import TaskSummary from "./TaskSummary";
 
 function App() {
+  const [page, setPage] = useState("add");
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="container">
+      <h1>Task Manager</h1>
+
+      <div className="nav-buttons">
+        <button onClick={() => setPage("add")}>Add Task</button>
+        <button onClick={() => setPage("list")}>Task List</button>
+        <button onClick={() => setPage("summary")}>Summary</button>
+      </div>
+
+      {page === "add" && <AddTask />}
+      {page === "list" && <TaskList />}
+      {page === "summary" && <TaskSummary />}
     </div>
   );
 }
